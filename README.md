@@ -7,6 +7,8 @@
 ![Docker Image Version (latest by date)](https://img.shields.io/docker/v/lncm/specter-desktop?label=docker)
 ![GitHub all releases](https://img.shields.io/github/downloads/cryptoadvance/specter-desktop/total)
 
+> **Fork note:** This fork adds a **Has Spent** column and highlights addresses that have been spent from but still hold UTXOs. These addresses have exposed their public keys and are more vulnerable to a future quantum attack. The original “Used” column is renamed to **Has Received**.
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
