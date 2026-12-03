@@ -86,28 +86,29 @@
     </nav>
 
     <table class="addresses-table">
-        <thead>
-            <tr>
-                <th value="index" class="index-header">
-                    {{ _("Index") }}
-                    <div class="index-arrow down-arrow"></div>
-                </th>
-                <th value="address" class="address-header">{{ _("Address") }}<div class="address-arrow"></div>
-                </th>
-                <th value="label" class="label-header optional">{{ _("Label") }}<div class="label-arrow">
-                </th>
-                <th value="used" class="used-header optional">{{ _("Used") }}<div class="used-arrow">
-                </th>
-                <th value="utxo" class="utxo-header optional">UTXO<div class="utxo-arrow">
-                </th>
-                <th value="amount" class="amount-header optional">{{ _("Amount") }}<div class="amount-arrow">
-                </th>
-                {% if supports_hwi != [] and (supports_hwi_multisig_display_address != [] or not wallet.is_multisig) %}
-                  <th class="optional"></th>
-                {% endif %}
-            </tr>
-        </thead>
-
+<thead>
+    <tr>
+        <th value="index" class="index-header">
+            {{ _("Index") }}
+            <div class="index-arrow down-arrow"></div>
+        </th>
+        <th value="address" class="address-header">{{ _("Address") }}<div class="address-arrow"></div>
+        </th>
+        <th value="label" class="label-header optional">{{ _("Label") }}<div class="label-arrow">
+        </th>
+        <th value="used" class="used-header optional">{{ _("Has Received") }}<div class="used-arrow">
+        </th>
+        <th value="has_spent" class="has-spent-header optional">{{ _("Has Spent") }}<div class="has-spent-arrow">
+        </th>
+        <th value="utxo" class="utxo-header optional">UTXO<div class="utxo-arrow">
+        </th>
+        <th value="amount" class="amount-header optional">{{ _("Amount") }}<div class="amount-arrow">
+        </th>
+        {% if supports_hwi != [] and (supports_hwi_multisig_display_address != [] or not wallet.is_multisig) %}
+          <th class="optional"></th>
+        {% endif %}
+    </tr>
+</thead>
         <tr class="empty">
             <td></td>
             <td>{{ _("Fetching addresses...") }}</td>

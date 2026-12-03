@@ -2357,12 +2357,25 @@ class Wallet(AbstractWallet):
                 # Filter this address out
                 continue
 
+            # Calculate whether this address has been spent from
+            # while still holding UTXOs (partial spend / address reuse)
+            has_spent = False
+            try:
+                total_received = self.rpc.getreceivedbyaddress(addr.address, 0)
+                # Small epsilon to avoid floating-point noise
+                if total_received > addr_amount + 1e-8 and addr_utxo > 0:
+                    has_spent = True
+            except Exception:
+                # RPC may fail if node is not fully synced or address is unknown
+                has_spent = False
+
             addr_info = {
                 "index": addr.index,
                 "address": addr.address,
                 "label": addr.label,
                 "amount": addr_amount,
                 "used": bool(addr.used),
+                "has_spent": has_spent,
                 "utxo": addr_utxo,
                 "type": "change" if is_change else "receive",
                 "service_id": addr.service_id,
